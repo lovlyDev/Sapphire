@@ -1,24 +1,89 @@
-# Eye → Space 👁️
+<div align="center">
 
-A generative ASCII art animation in Python that brings a single eye to life: it opens, blinks, and then the camera dives into the pupil, flying through a twinkling starfield and into a glowing heart-shaped nebula, all drawn with text characters and no images.
+# Sapphire
 
-<img width="1290" height="711" alt="image" src="https://github.com/user-attachments/assets/f7a08b8e-c94a-46cc-8699-33f302e3e90e" />
+**Интерактивный глаз в Windows Terminal**
 
+Радужка следит за курсором по всему рабочему столу. Нажми <kbd>F</kbd>, чтобы пролететь сквозь зрачок к звёздам.
 
-## Features
-- **Procedural ASCII Rendering:** Builds the skin, iris, eyebrow hair, stars and nebula from NumPy noise and math instead of image files, then converts every frame into text by mapping brightness to a dark-to-bright character ramp.
-- **Timeline-Driven Animation:** Smoothly eases through distinct phases: eyelid opening, blinking, wandering gaze, zooming into the pupil, and a nebula that morphs from a round cloud into a heart.
-- **Layered Eye Model:** Combines eyelids, amber iris fibers, sclera veins, catchlights, eyelid crease and individually stamped eyelashes, with a pupil that acts as a portal to space.
-- **Space FX & Bloom:** Features 3,200 twinkling stars flying toward the camera, shooting stars with fading tails, a slow comet, sparkle rays on bright stars, and a soft glow around bright areas.
-- **Interactive GUI & Smart Redrawing:** Interactive Tkinter window with keyboard controls (`R`, `Esc`) that only redraws the cells that changed, automatically adapting to your computer's speed.
-- **Included Glossary:** `Glossary.txt` explains every constant, function, variable and abbreviation used in `eye.py`, so you can read it side by side with the code.
+[![Windows Terminal](https://img.shields.io/badge/Windows-Terminal-0969da?style=flat-square)](https://aka.ms/terminal)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab?style=flat-square)](https://www.python.org/downloads/windows/)
+[![Release](https://img.shields.io/github/v/release/lovlyDev/Sapphire?style=flat-square&color=00a6bc)](https://github.com/lovlyDev/Sapphire/releases/latest)
 
-## How to Run
+[**Скачать ZIP**](https://github.com/lovlyDev/Sapphire/releases/latest/download/Sapphire-Windows.zip) · [Установка](#install) · [Управление](#controls) · [English](#english)
 
-```bash
-# Install the only dependency (Tkinter comes bundled with Python)
-pip install numpy
+<img src="docs/demo.gif" width="924" alt="Синий глаз из символов переводит взгляд, моргает и открывает путь к звёздам и фиолетовой туманности">
 
-# Run the animation
-python eye.py
+</div>
+
+<a id="install"></a>
+## Установка на Windows
+
+1. Установи [Python 3.12 или новее](https://www.python.org/downloads/windows/). В установщике выбери **Add Python to PATH**, если этот пункт доступен.
+2. [Скачай Sapphire-Windows.zip](https://github.com/lovlyDev/Sapphire/releases/latest/download/Sapphire-Windows.zip) и распакуй архив целиком.
+3. Открой папку **Sapphire** и дважды нажми **Start.cmd**.
+
+При первом запуске нужен интернет. Скрипт создаст рядом с программой окружение `.venv` и установит в него NumPy. Следующие запуски работают без сети.
+
+<details>
+<summary><b>Установка через GitHub CLI или Git</b></summary>
+
+Открой PowerShell и выполни команды для своего инструмента.
+
+**GitHub CLI**
+
+```powershell
+gh repo clone lovlyDev/Sapphire
+cd Sapphire
+.\Start.cmd
 ```
+
+**Git**
+
+```powershell
+git clone https://github.com/lovlyDev/Sapphire.git
+cd Sapphire
+.\Start.cmd
+```
+
+Чтобы обновиться, закрой программу и выполни `git pull --ff-only` в папке проекта.
+
+</details>
+
+<a id="controls"></a>
+## Управление
+
+| Действие | Что произойдёт |
+| --- | --- |
+| Двигай мышью | Глаз следует за курсором, даже если активно другое окно |
+| <kbd>F</kbd> | Камера приближается к текущему зрачку и проходит через звёздное поле |
+| <kbd>R</kbd> | Глаз открывается снова и определяет положение терминала |
+| <kbd>Пробел</kbd> | Пауза или продолжение |
+| <kbd>Esc</kbd> или <kbd>Q</kbd> | Выход и возврат в терминал |
+
+Для горячих клавиш выбери окно терминала и английскую раскладку. Координаты мыши обрабатываются локально, без записи и отправки по сети.
+
+## Как получить больше деталей
+
+Разверни [Windows Terminal](https://aka.ms/terminal) и уменьши шрифт с помощью **Ctrl + колеса мыши**. Sapphire подстраивается под окно и использует до 72 строк. Цвет фона и прозрачность берутся из профиля терминала.
+
+- **Вместо штрихов видны квадраты.** Выбери шрифт **Cascadia Mono** в настройках профиля.
+- **Взгляд смещён.** Активируй вкладку с глазом и нажми <kbd>R</kbd>. Если программа не распознает окно, она будет считать направление от центра основного экрана.
+- **Windows не находит Python.** Открой новый PowerShell и проверь `python --version`. Если команда не работает, добавь Python в PATH через установщик.
+
+## Как это устроено
+
+[eye.py](eye.py) рассчитывает форму радужки, освещение и движение звёзд с помощью NumPy. Терминал получает только изменившиеся символы и цвета. [fine_lines.py](fine_lines.py) рисует тонкие линии век и ресницы с помощью символов Unicode, а [desktop_gaze.py](desktop_gaze.py) переводит координаты курсора Windows в направление взгляда.
+
+<a id="english"></a>
+## English quick start
+
+Sapphire draws an interactive eye in Windows Terminal using Python, NumPy and Unicode. It tracks the cursor across your desktop, even when another app has focus.
+
+Install [Python 3.12+](https://www.python.org/downloads/windows/) with Python on PATH. [Download the ZIP](https://github.com/lovlyDev/Sapphire/releases/latest/download/Sapphire-Windows.zip), extract it and run **Start.cmd**. The first launch needs internet access to install NumPy in a local virtual environment.
+
+Press **F** to fly into space, **R** to return, **Space** to pause and **Esc** to quit. Use Cascadia Mono for fine linework.
+
+---
+
+[lovlyDev](https://github.com/lovlyDev) · На основе [eyeTutorial](https://github.com/iremcnar/eyeTutorial) от [İrem Çınar](https://github.com/iremcnar).
